@@ -64,6 +64,4 @@ Coverage is measured with **JaCoCo** (`jacoco-maven-plugin` 0.8.14).
 
 ### Coverage report
 
-<!-- Screenshot: target/site/jacoco/index.html -->
 
-> 📸 _Screenshot to be added._
