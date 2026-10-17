@@ -7,6 +7,7 @@ The backend is a **Spring Boot REST API** built as a **monolithic application wi
 
 The main application code is organized as follows:
 
+```
 src/main/
 ├── java/dev/ioana/lessons_of_wellbeing/
 │   ├── admin/          # Administration endpoints, services, and DTOs
@@ -27,3 +28,4 @@ src/main/
     ├── application.properties         # Shared application configuration
     ├── application-h2.properties      # H2 profile configuration
     └── application-mysql.properties   # MySQL profile configuration
+```
