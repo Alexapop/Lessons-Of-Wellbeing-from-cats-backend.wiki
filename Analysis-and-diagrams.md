@@ -59,6 +59,7 @@
 
 ### Chen diagram
 
+```mermaid
 flowchart TB
     CL[CLASS]:::entity
     CA[CATEGORY]:::entity
@@ -140,3 +141,66 @@ flowchart TB
     classDef rel fill:#fef3c7,stroke:#b45309,stroke-width:2px,color:#0f172a
     classDef attr fill:#f8fafc,stroke:#64748b,color:#0f172a
     classDef pk fill:#f8fafc,stroke:#64748b,color:#0f172a,font-weight:bold,text-decoration:underline
+```
+
+```mermaid
+erDiagram
+    CATEGORY ||--o{ CLASS : "categorizes"
+    GUIDE ||--o{ CLASS : "teaches"
+    CLASS ||--|{ CLASS_HOST : "is hosted by"
+    HOST ||--o{ CLASS_HOST : "hosts"
+    USER ||--o{ RESERVATION : "makes"
+    CLASS ||--o{ RESERVATION : "is booked in"
+
+    CLASS {
+        long id PK
+        string title "max 255"
+        string description "max 500"
+        enum level
+        string location "max 100"
+        datetime startDateTime
+        int durationMinutes
+        long category_id FK
+        long guide_id FK
+    }
+
+    CATEGORY {
+        long id PK
+        enum name "Yoga, Ayurveda, Kombucha & Tea Lounge"
+    }
+
+    GUIDE {
+        long id PK
+        string name "max 50"
+    }
+
+    HOST {
+        long id PK
+        string name "max 50"
+    }
+
+    CLASS_HOST {
+        long class_id PK, FK
+        long host_id PK, FK
+    }
+
+    USER {
+        long id PK
+        string firstName "max 255"
+        string lastName "max 255"
+        string email "max 255"
+        string phoneNumber "max 20"
+        string address "max 255"
+        string password "BCrypt hash"
+        enum role
+    }
+
+    RESERVATION {
+        long id PK
+        long class_id FK, UK
+        long user_id FK, UK
+        enum status "CONFIRMED, CANCELLED"
+        string notes "max 500"
+        datetime createdAt
+    }
+```
