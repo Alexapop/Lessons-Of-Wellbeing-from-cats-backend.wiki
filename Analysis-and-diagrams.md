@@ -61,33 +61,33 @@
 
 ```mermaid
 flowchart TB
-    CL[CLASS]:::entity
-    CA[CATEGORY]:::entity
-    GU[GUIDE]:::entity
-    HO[HOST]:::entity
-    US[USER]:::entity
+    CL["CLASS"]:::entity
+    CA["CATEGORY"]:::entity
+    GU["GUIDE"]:::entity
+    HO["HOST"]:::entity
+    US["USER"]:::entity
 
-    R1{BELONGS TO}:::rel
-    R2{TEACHES}:::rel
-    R3{HOSTS}:::rel
-    R4{BOOKS}:::rel
+    R1{"BELONGS TO"}:::rel
+    R2{"TEACHES"}:::rel
+    R3{"HOSTS"}:::rel
+    R4{"BOOKS"}:::rel
 
-    CL ===|N| R1
-    R1 ---|1| CA
-    GU ---|1| R2
-    R2 ===|N| CL
-    HO ---|M| R3
-    R3 ===|N| CL
-    US ---|M| R4
-    R4 ---|N| CL
+    CL ===|"N"| R1
+    R1 ---|"1"| CA
+    GU ---|"1"| R2
+    R2 ===|"N"| CL
+    HO ---|"M"| R3
+    R3 ===|"N"| CL
+    US ---|"M"| R4
+    R4 ---|"N"| CL
 
-    CL_id([id (PK)]):::pk
-    CL_title([title]):::attr
-    CL_desc([description]):::attr
-    CL_level([level]):::attr
-    CL_loc([location]):::attr
-    CL_start([startDateTime]):::attr
-    CL_dur([durationMinutes]):::attr
+    CL_id(["id (PK)"]):::pk
+    CL_title(["title"]):::attr
+    CL_desc(["description"]):::attr
+    CL_level(["level"]):::attr
+    CL_loc(["location"]):::attr
+    CL_start(["startDateTime"]):::attr
+    CL_dur(["durationMinutes"]):::attr
     CL --- CL_id
     CL --- CL_title
     CL --- CL_desc
@@ -96,29 +96,29 @@ flowchart TB
     CL --- CL_start
     CL --- CL_dur
 
-    CA_id([id (PK)]):::pk
-    CA_name([name: Yoga / Ayurveda / Kombucha & Tea Lounge]):::attr
+    CA_id(["id (PK)"]):::pk
+    CA_name(["name: Yoga / Ayurveda / Kombucha and Tea Lounge"]):::attr
     CA --- CA_id
     CA --- CA_name
 
-    GU_id([id (PK)]):::pk
-    GU_name([name]):::attr
+    GU_id(["id (PK)"]):::pk
+    GU_name(["name"]):::attr
     GU --- GU_id
     GU --- GU_name
 
-    HO_id([id (PK)]):::pk
-    HO_name([name]):::attr
+    HO_id(["id (PK)"]):::pk
+    HO_name(["name"]):::attr
     HO --- HO_id
     HO --- HO_name
 
-    US_id([id (PK)]):::pk
-    US_first([firstName]):::attr
-    US_last([lastName]):::attr
-    US_email([email]):::attr
-    US_phone([phoneNumber]):::attr
-    US_addr([address]):::attr
-    US_pwd([password - BCrypt]):::attr
-    US_role([role]):::attr
+    US_id(["id (PK)"]):::pk
+    US_first(["firstName"]):::attr
+    US_last(["lastName"]):::attr
+    US_email(["email"]):::attr
+    US_phone(["phoneNumber"]):::attr
+    US_addr(["address"]):::attr
+    US_pwd(["password - BCrypt"]):::attr
+    US_role(["role"]):::attr
     US --- US_id
     US --- US_first
     US --- US_last
@@ -128,10 +128,10 @@ flowchart TB
     US --- US_pwd
     US --- US_role
 
-    R4_id([id (PK)]):::pk
-    R4_status([status: CONFIRMED / CANCELLED]):::attr
-    R4_notes([notes]):::attr
-    R4_created([createdAt]):::attr
+    R4_id(["id (PK)"]):::pk
+    R4_status(["status: CONFIRMED / CANCELLED"]):::attr
+    R4_notes(["notes"]):::attr
+    R4_created(["createdAt"]):::attr
     R4 --- R4_id
     R4 --- R4_status
     R4 --- R4_notes
@@ -140,7 +140,7 @@ flowchart TB
     classDef entity fill:#dbeafe,stroke:#1e40af,stroke-width:2px,color:#0f172a
     classDef rel fill:#fef3c7,stroke:#b45309,stroke-width:2px,color:#0f172a
     classDef attr fill:#f8fafc,stroke:#64748b,color:#0f172a
-    classDef pk fill:#f8fafc,stroke:#64748b,color:#0f172a,font-weight:bold,text-decoration:underline
+    classDef pk fill:#f8fafc,stroke:#64748b,color:#0f172a,font-weight:bold
 ```
 
 ```mermaid
@@ -166,7 +166,7 @@ erDiagram
 
     CATEGORY {
         long id PK
-        enum name "Yoga, Ayurveda, Kombucha & Tea Lounge"
+        enum name "Yoga, Ayurveda, Kombucha and Tea Lounge"
     }
 
     GUIDE {
@@ -180,8 +180,8 @@ erDiagram
     }
 
     CLASS_HOST {
-        long class_id PK, FK
-        long host_id PK, FK
+        long class_id PK "FK"
+        long host_id PK "FK"
     }
 
     USER {
@@ -197,8 +197,8 @@ erDiagram
 
     RESERVATION {
         long id PK
-        long class_id FK, UK
-        long user_id FK, UK
+        long class_id FK "unique with user_id"
+        long user_id FK "unique with class_id"
         enum status "CONFIRMED, CANCELLED"
         string notes "max 500"
         datetime createdAt
