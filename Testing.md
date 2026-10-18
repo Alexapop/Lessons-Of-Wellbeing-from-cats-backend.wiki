@@ -62,6 +62,3 @@ Coverage is measured with **JaCoCo** (`jacoco-maven-plugin` 0.8.14).
 | Methods | 81.6% (115 / 141) |
 | Branches | 62.9% (44 / 70) |
 
-### Coverage report
-
-
