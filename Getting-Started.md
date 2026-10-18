@@ -2,7 +2,7 @@ A step-by-step guide to cloning, building, and running the Spring Boot backend l
 
 ### Requirements
 
-- **Java 21** — check with `java -version`
+- **Java 21** 
 - **Git**
 - **Docker Desktop** — needed for the MySQL service defined in `compose.yaml`
 - **Visual Studio Code**
@@ -20,7 +20,7 @@ The project includes a MySQL service in compose.yaml and the Spring Boot Docker 
 
 The Compose file currently defines:
 
-* MySQL using the mysql:latest image
+* MySQL using the mysql:8.4
 * Database name: mydatabase
 * Database user: myuser
 * Local-development credentials defined in compose.yaml
