@@ -31,7 +31,6 @@ Authorization: Bearer <token>
 
 <!-- Diagram or screenshot of the login flow (optional) -->
 
-> 📸 _Screenshot to be added._
 
 ## Passwords
 
@@ -106,22 +105,4 @@ Errors are handled by `GlobalExceptionHandler` and the security entry points, al
 | `409` | Duplicate email, duplicate booking, booking already cancelled |
 | `500` | Unexpected error, with a generic message; only the exception type is logged |
 
-## Other protections
 
-- **No caching of sensitive responses:** login, register and `/auth/me` send `Cache-Control: no-store`.
-- **H2 console** is only available in the local `h2` profile and is disabled in the `mysql` profile.
-- **Frame options** are set to `sameOrigin`.
-- **Demo accounts** (demo user and demo admin) are created only in the `h2` profile and only when their passwords are set in `.env` (at least 12 characters).
-
-## Security tests
-
-Security is covered by automated tests (see [Testing](Testing)):
-
-- `AuthIntegrationTest`: valid, missing, malformed, expired, wrong-issuer and tampered tokens; BCrypt hashing; same error for wrong password and unknown email.
-- `AdminIntegrationTest`: the `ADMIN` role in the JWT, and 403 for users on admin endpoints.
-- `BookingIntegrationTest`: users only see and cancel their own bookings.
-- `*ControllerTest`: 401 / 403 for every protected endpoint.
-
-<!-- Screenshot: e.g. a 401 / 403 response in Postman -->
-
-> 📸 _Screenshot to be added._
